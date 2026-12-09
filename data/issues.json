@@ -1,0 +1,258 @@
+[
+{
+"id": "hua",
+"slug": "hua",
+"title": "Hua",
+"n": 1,
+"img": "hua-06",
+"cap": "Figure in a gas mask and bunny ears crouches low under a ringed vent, graffiti on both walls"
+},
+{
+"id": "vigil",
+"slug": "vigil",
+"title": "Vigil",
+"n": 2,
+"img": "vigil-05",
+"cap": "Hair across the face, a spiked steel gauntlet raised in front, studded black top"
+},
+{
+"id": "aera",
+"slug": "aera-wraith",
+"title": "Aera:Wraith",
+"n": 3,
+"img": "aera-wraith-01",
+"cap": "Figure in a hood and bodysuit standing on a lit plinth in a smoky ruined chamber"
+},
+{
+"id": "valgur",
+"slug": "valgur",
+"title": "Valgur",
+"n": 4,
+"img": "valgur-02",
+"cap": "Two musicians in armour standing in fog under a single shaft of light"
+},
+{
+"id": "analogue",
+"slug": "analogue-dreams",
+"title": "Analogue Dreams",
+"n": 5,
+"img": "analogue-dreams-cover",
+"cap": "Close in on white sunglasses, a pistol held up, a glowing CRT and palm leaves behind in teal light"
+},
+{
+"id": "astral_allure",
+"slug": "astral-allure",
+"title": "Astral Allure",
+"n": 6,
+"img": "astral-allure-12",
+"cap": "On all fours, a glossy black glove pressed to the floor toward the lens, hair hanging"
+},
+{
+"id": "cyber1a",
+"slug": "cyber1a",
+"title": "Cyber1a",
+"n": 7,
+"img": "cyber1a-cover",
+"cap": "Chin on a hand, leaning on a CRT, a cyan beam raking across a deep blue room"
+},
+{
+"id": "cyberscape",
+"slug": "cyberscape",
+"title": "Cyberscape",
+"n": 8,
+"img": "cyberscape-01",
+"cap": "Seated on a CRT in a black leather bodysuit and fringed chaps, revolver, face harness, repeating text behind"
+},
+{
+"id": "dark_matter",
+"slug": "dark-matter",
+"title": "Dark Matter",
+"n": 9,
+"img": "dark-matter-12",
+"cap": "Figure on hands and knees in a spill of black liquid, one hand reaching forward, white floor"
+},
+{
+"id": "dystopia",
+"slug": "dystopia",
+"title": "Dystopia",
+"n": 10,
+"img": "dystopia-cover",
+"cap": "A VR headset close up, a red grid of light across a teal wall behind"
+},
+{
+"id": "entangled",
+"slug": "entangled",
+"title": "Entangled",
+"n": 11,
+"img": "entangled-03",
+"cap": "Kneeling with one hand raised through red cords, dark red ruffled dress, a spotlight on the floor"
+},
+{
+"id": "frostbite",
+"slug": "frostbite",
+"title": "Frostbite",
+"n": 12,
+"img": "frostbite-06",
+"cap": "Seated with head tilted and eyes closed, draped rhinestone chains, long silver hair, hand on knee"
+},
+{
+"id": "info",
+"slug": "info-overload",
+"title": "Info Overload",
+"n": 13,
+"img": "info-overload-cover",
+"cap": "Head down on folded arms over a glowing CRT, red light across the room"
+},
+{
+"id": "l3na",
+"slug": "l3na",
+"title": "L3na",
+"n": 14,
+"img": "l3na-16",
+"cap": "Holding a camera on a tripod beside a CRT showing a face, balloons, teal light"
+},
+{
+"id": "lightbeam",
+"slug": "lightbeam",
+"title": "Lightbeam",
+"n": 15,
+"img": "lightbeam-07",
+"cap": "Close angle, head tilted, hands at the face, visor sunglasses with a flare, red mesh sleeves"
+},
+{
+"id": "liminal",
+"slug": "liminal",
+"title": "Liminal",
+"n": 16,
+"img": "liminal-cover",
+"cap": "Hair up in a bun, a ruffled teal sleeve catching the light, deep orange backdrop"
+},
+{
+"id": "luna",
+"slug": "luna",
+"title": "Luna",
+"n": 17,
+"img": "luna-06",
+"cap": "Close on a face in profile beside a moon projection, black leather jacket, a dark shadow behind"
+},
+{
+"id": "lustro",
+"slug": "lustro",
+"title": "Lustro",
+"n": 18,
+"img": "lustro-10",
+"cap": "Dark silhouette with a cyan beam across the eyes, black lace top, deep blue and magenta backdrop"
+},
+{
+"id": "luxe_meets_future",
+"slug": "luxe-meets-future",
+"title": "Luxe Meets Future",
+"n": 19,
+"img": "luxe-meets-future-cover",
+"cap": "A hand with long chrome nails across the face, silver headwrap, ruffled metallic top on grey"
+},
+{
+"id": "meta",
+"slug": "metamorphosis",
+"title": "Metamorphosis",
+"n": 20,
+"img": "metamorphosis-12",
+"cap": "Standing with arms overhead inside a ring of twisting clear spikes, branching mask, black outfit"
+},
+{
+"id": "mirage",
+"slug": "mirage",
+"title": "Mirage",
+"n": 21,
+"img": "mirage-16",
+"cap": "Tight crop, face in profile, hair falling forward, a chain necklace flaring with light, red backdrop"
+},
+{
+"id": "obscura",
+"slug": "obscura",
+"title": "Obscura",
+"n": 22,
+"img": "obscura-03",
+"cap": "Head turned away behind plastic, a hand raised to the sheet, cyan light, lace top"
+},
+{
+"id": "revelo",
+"slug": "revelo",
+"title": "Revelo",
+"n": 23,
+"img": "revelo-05",
+"cap": "Lying on the floor under projected chest X-rays, head thrown back, fishnets, pale hair spread"
+},
+{
+"id": "rouge",
+"slug": "rouge",
+"title": "Rouge",
+"n": 24,
+"img": "rouge-01",
+"cap": "Lying on a red floor with the head on an arm, black lace bralette and briefs, arm tattoos"
+},
+{
+"id": "sage",
+"slug": "sage",
+"title": "Sage",
+"n": 25,
+"img": "sage-11",
+"cap": "Artist lying on the studio floor in a blue dress and white boots beside a CRT television"
+},
+{
+"id": "solace",
+"slug": "solace",
+"title": "Solace",
+"n": 26,
+"img": "solace-01",
+"cap": "Profile silhouette with a hand at the chest, a hard orange light flaring behind the head, dark backdrop"
+},
+{
+"id": "torteline",
+"slug": "torteline",
+"title": "Torteline",
+"n": 27,
+"img": "torteline-cover",
+"cap": "A dark silhouette in a beam of teal light, haze filling the room"
+},
+{
+"id": "transmutate",
+"slug": "transmutate",
+"title": "Transmutate",
+"n": 28,
+"img": "transmutate-01",
+"cap": "Crouched on a round plate with hands on the floor, silver body paint, long dark hair, blue backdrop"
+},
+{
+"id": "true_grit",
+"slug": "true-grit",
+"title": "True Grit",
+"n": 29,
+"img": "true-grit-01",
+"cap": "Kneeling in a tank top with hand wraps trailing on the floor, head tipped back, teal light"
+},
+{
+"id": "vendetta",
+"slug": "vendetta",
+"title": "Vendetta",
+"n": 30,
+"img": "vendetta-10",
+"cap": "Kneeling on a white circle holding a sword upright, white slip dress, braids, red and black backdrop"
+},
+{
+"id": "vines_roses",
+"slug": "vines-roses",
+"title": "Vines & Roses",
+"n": 31,
+"img": "vines-roses-07",
+"cap": "Leaning on one hand over the soil, head tilted, red roses and ivy vines, wet-look hair"
+},
+{
+"id": "oakley",
+"slug": "oakley-x-nike",
+"title": "Oakley x Nike",
+"n": 32,
+"img": "oakley-x-nike-01",
+"cap": "Head bowed in black shield sunglasses and a black zip hoodie, deep teal backdrop"
+}
+]
