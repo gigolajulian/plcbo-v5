@@ -196,3 +196,7 @@ a.open{color:var(--ink)}
 .join .open:disabled{opacity:.5;cursor:default}
 .join .ok{margin:0;font-size:17px}
 .join.sent label,.join.sent .open{display:none}
+.drop .covs{display:grid;gap:clamp(12px,1.6vw,24px);align-content:start}
+.drop .cv.sq img{aspect-ratio:1600/1540}
+@media(min-width:900px){.drop{border-top:0}}
+@media(min-width:900px){.drop .covs{grid-template-columns:1fr 1fr;align-items:start}}

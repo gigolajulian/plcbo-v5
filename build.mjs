@@ -65,11 +65,14 @@ const SPREADS = [['spread-1', 'Novocaine', 'Novocaine set huge in black beside a
   ['spread-3', 'Light Play', 'Light Play broken across the page beside a figure doubled by her own shadow'], ['spread-4', 'Unknown', 'Unknown set vertical beside a crouched figure and a CRT']];
 const drop = `
 <section class="drop" id="issue" aria-labelledby="ih">
-  <a class="cv" href="issue.html" tabindex="-1" aria-hidden="true"><img src="ai/totem.webp" alt="" loading="lazy"></a>
+  <div class="covs">
+    <a class="cv" href="issue.html" tabindex="-1" aria-hidden="true"><img src="ai/totem.webp" alt=""></a>
+    <a class="cv sq" href="issue.html" tabindex="-1" aria-hidden="true"><img src="ai/diesel.webp" alt=""></a>
+  </div>
   <div class="dt">
     ${T('print', TF, 'mute')}
     <h2 id="ih" style="margin:0">${T('issue1', 'clamp(30px,5vw,84px)')}</h2>
-    <p class="lede">Totem on the cover. Printed once, sealed in chrome. The list gets first call.</p>
+    <p class="lede">Two covers. Totem and Diesel. Printed once, sealed in chrome. The list gets first call.</p>
     ${cta('issue.html', 'getIssue')}
     <img class="pk" src="ai/mag-pack.webp" alt="Issue 001 half out of a chrome slipcase with the P mark pressed into it" loading="lazy">
   </div>
@@ -122,7 +125,7 @@ const spread = s => `
   </div>
 </article>`;
 
-const body = ring + contents + drop + STORIES.map(spread).join('') + objects + `
+const body = ring + drop + contents + STORIES.map(spread).join('') + objects + `
 <section class="film" id="film" aria-labelledby="fh">
   <div class="hd"><h2 id="fh" style="margin:0">${T('onscreen', 'clamp(22px,2.6vw,40px)')}</h2>
     <span class="ctl"><button class="rnd" id="fp" aria-label="Previous film">${ARL}</button><button class="rnd" id="fn" aria-label="Next film">${ARR}</button></span></div>
