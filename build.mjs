@@ -10,9 +10,11 @@ const pad = n => String(n).padStart(3, '0');
 // type: titles are Eurostile Extended Black caps, labels Eurostile Extended Medium caps (see DESIGN.md)
 const TI = { diesel: 'Diesel', contents: 'Contents', onscreen: 'On screen', masthead: 'Masthead', commissions: 'Commissions',
   reel: "Director's Reel", clean: 'Clean', description: 'The Description', wonderland: 'Wonderland', dide: 'Dide O Del',
+  issue1: 'Issue 001', inside: 'Inside the issue', objects: 'Objects 001', studio: 'Studio', totem: 'Totem', thelist: 'The list',
   ladera: 'Ladera Granola', pear: 'Pear VC Campaign', iasv: 'Iranian Americans of Silicon Valley', purgation: 'Purgation' };
 const LA = { credit: 'Photo, AD, direction: Julian Gigola', cities: `SF ${D} NY ${D} LA`, nIssues: 'Issues', nFilm: 'Film',
-  nMast: 'Masthead', nComm: 'Commission', cover: 'Cover story', now: 'On the stand', open: 'Open the issue', story: 'Story', loading: '[ Loading ]', name: 'plcbo' };
+  nMast: 'Masthead', nComm: 'Commission', cover: 'Cover story', now: 'On the stand', open: 'Open the issue', story: 'Story', loading: '[ Loading ]', name: 'plcbo',
+  getIssue: 'Get issue 001', drop: 'Join the drop list', print: `In print ${D} 2026`, nIssue: 'Issue 001', small: `Small run ${D} no restock` };
 for (const i of ISS) { TI[i.id] = i.title; TI['no' + i.n] = pad(i.n); LA['i' + i.n] = `Issue ${pad(i.n)} ${D} 2026`; }
 const T = (id, h, cls = '') => id in TI
   ? `<span class="f ft ${cls}" style="--h:${h}">${esc(TI[id])}</span>`
@@ -41,8 +43,9 @@ const CLIENTS = [['Google', 'Photography'], ['WIRED', 'Editorial'], ['Aurora Sol
 const LEDE = 'Made in the Bay Area. Released one issue at a time. The names are in the masthead.';
 const swap = (inner, cls = '') => `<span class="clip ${cls}">${inner}</span>`;
 
-const nav = [['#top', 'nIssues', ''], ['#film', 'nFilm', ''], ['#masthead', 'nMast', 'xs'], ['#commission', 'nComm', '']]
+const navFor = (pre = '') => [['issue.html', 'nIssue', ''], [pre + '#top', 'nIssues', 'xs'], [pre + '#film', 'nFilm', ''], [pre + '#masthead', 'nMast', 'xs'], [pre + '#commission', 'nComm', '']]
   .map(([h, id, c]) => `<li class="${c}"><a href="${h}">${T(id, 'clamp(10px,.85vw,12px)')}</a></li>`).join('');
+const nav = navFor();
 
 const ring = `
 <div class="splash" id="splash" aria-hidden="true"><div class="sl"><div class="ld">${T('loading', TF, 'mute')}<i class="bar"><b id="ldb"></b></i></div></div></div>
@@ -55,12 +58,51 @@ const ring = `
   </div>
 </section>`;
 
+const row = s => { const i = ISS.find(x => x.id === s.id);
+  return `<li><a href="#s-${s.id}"><span class="nn">${i ? pad(i.n) : ''}</span><span class="tt">${T(s.id, 'clamp(12px,1.25vw,18px)')}</span><img class="th" src="img/${s.img}.webp" alt="" loading="lazy"></a></li>`; };
+const cta = (href, id) => `<a class="open" href="${href}">${T(id, 'clamp(9px,.8vw,11px)')}${ARR}</a>`;
+const SPREADS = [['spread-1', 'Novocaine', 'Novocaine set huge in black beside a bob caught mid swing'], ['spread-2', 'Nyx', 'Nyx running the full page height beside a redhead on the studio floor'],
+  ['spread-3', 'Light Play', 'Light Play broken across the page beside a figure doubled by her own shadow'], ['spread-4', 'Unknown', 'Unknown set vertical beside a crouched figure and a CRT']];
+const drop = `
+<section class="drop" id="issue" aria-labelledby="ih">
+  <a class="cv" href="issue.html" tabindex="-1" aria-hidden="true"><img src="ai/totem.webp" alt="" loading="lazy"></a>
+  <div class="dt">
+    ${T('print', TF, 'mute')}
+    <h2 id="ih" style="margin:0">${T('issue1', 'clamp(30px,5vw,84px)')}</h2>
+    <p class="lede">Totem on the cover. Printed once, sealed in chrome. The list gets first call.</p>
+    ${cta('issue.html', 'getIssue')}
+    <img class="pk" src="ai/mag-pack.webp" alt="Issue 001 half out of a chrome slipcase with the P mark pressed into it" loading="lazy">
+  </div>
+</section>
+<section class="film inside" id="inside" aria-labelledby="xh">
+  <div class="hd"><h2 id="xh" style="margin:0">${T('inside', 'clamp(22px,2.6vw,40px)')}</h2>${T('issue1', TF, 'mute')}</div>
+  <div class="reel sp">${SPREADS.map(([f, n, a]) => `<a href="issue.html"><div class="po"><img src="ai/${f}.webp" alt="${esc(a)}" loading="lazy"></div><span class="by">${esc(n)}</span></a>`).join('')}</div>
+</section>`;
+const objects = `
+<section class="obj" id="objects" aria-labelledby="oh">
+  <div class="hd"><h2 id="oh" style="margin:0">${T('objects', 'clamp(22px,2.6vw,40px)')}</h2>${T('small', TF, 'mute')}</div>
+  <div class="og">
+    <figure><img src="ai/hoodie.webp" alt="Washed black hoodie, plcbo on the chest, P mark on the cuff, under one hard spot" loading="lazy"><figcaption>Hoodie</figcaption></figure>
+    <figure><img src="ai/clothing-pack.webp" alt="Black tee in black tissue, orange seal, chrome lid with the P mark" loading="lazy"><figcaption>Tee</figcaption></figure>
+    <figure><img src="ai/box.webp" alt="Chrome box with the P mark pressed into the lid and an orange issue label" loading="lazy"><figcaption>Chrome box</figcaption></figure>
+  </div>
+  <div class="ft">${cta('objects.html', 'drop')}</div>
+</section>`;
+const studio = `
+<section class="obj st" id="studio" aria-labelledby="sh">
+  <div class="hd"><h2 id="sh" style="margin:0">${T('studio', 'clamp(22px,2.6vw,40px)')}</h2></div>
+  <div class="og two">
+    <figure><img src="ai/flyer.webp" alt="Issue 001 poster pasted on concrete, the wordmark behind the model" loading="lazy"><figcaption>Paste-up</figcaption></figure>
+    <figure><img src="ai/card.webp" alt="Black cards and envelopes with the plcbo wordmark and orange tabs" loading="lazy"><figcaption>Cards</figcaption></figure>
+  </div>
+</section>`;
 const contents = `
 <section class="spread c" id="contents" aria-labelledby="ch">
   <div class="pg l">
     <h2 id="ch" style="margin:0">${T('contents', 'clamp(22px,2.6vw,40px)')}</h2>
-    <ol class="toc">${STORIES.map(s => { const i = ISS.find(x => x.id === s.id);
-      return `<li><a href="#s-${s.id}"><span class="nn">${i ? pad(i.n) : ''}</span><span class="tt">${T(s.id, 'clamp(12px,1.25vw,18px)')}</span><img class="th" src="img/${s.img}.webp" alt="" loading="lazy"></a></li>`; }).join('')}</ol>
+    <ol class="toc">${STORIES.slice(0, 4).map(row).join('')}</ol>
+    <details class="more"><summary>${T('story', TF, 'mute')}<span class="n">All ${STORIES.length} stories</span><i aria-hidden="true">+</i></summary>
+      <ol class="toc" start="5">${STORIES.slice(4).map(row).join('')}</ol></details>
   </div>
   <div class="pg r">
     <p class="lede">${LEDE}</p>
@@ -80,7 +122,7 @@ const spread = s => `
   </div>
 </article>`;
 
-const body = ring + contents + STORIES.map(spread).join('') + `
+const body = ring + contents + drop + STORIES.map(spread).join('') + objects + `
 <section class="film" id="film" aria-labelledby="fh">
   <div class="hd"><h2 id="fh" style="margin:0">${T('onscreen', 'clamp(22px,2.6vw,40px)')}</h2>
     <span class="ctl"><button class="rnd" id="fp" aria-label="Previous film">${ARL}</button><button class="rnd" id="fn" aria-label="Next film">${ARR}</button></span></div>
@@ -88,6 +130,7 @@ const body = ring + contents + STORIES.map(spread).join('') + `
     <a href="${f.u}" target="_blank" rel="noopener"><div class="po"><img src="img/${f.id}.webp" alt="" loading="lazy"></div>
       ${T(f.t, 'clamp(12px,1.1vw,16px)')}<span class="by">${esc([f.c, f.s].filter(Boolean).join(', '))}</span></a>`).join('')}</div>
 </section>
+${studio}
 <section class="spread c" id="masthead" aria-labelledby="mh" style="margin-top:clamp(80px,10vw,0px)">
   <div class="pg l"><h2 id="mh" style="margin:0">${T('masthead', 'clamp(22px,2.6vw,40px)')}</h2></div>
   <div class="pg r mast"><dl>
@@ -136,6 +179,62 @@ const html = `<!DOCTYPE html>
 </html>
 `;
 fs.writeFileSync(path.join(HERE, 'index.html'), html);
+
+// sign-up pages: both post to the PLCBO sign-ups Google Form (hello@ Drive, responses in the PLCBO sheet)
+const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfc4HWaPzv7fMZVx_8jUhjAbPUX4QPUokkcwXzJgTcSKKWKyw/formResponse';
+const signup = ({ file, title, kicker, head, lines, img, alt, btn, done }) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)} | PLCBO</title>
+<meta name="description" content="${esc(lines.join(' '))}">
+<meta property="og:title" content="${esc(title)} | PLCBO"><meta property="og:image" content="${img}">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/ikr5goc.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="sub">
+<a class="skip" href="#join">Skip to the form</a>
+<header class="nav">
+  <a href="index.html" aria-label="PLCBO, home"><img class="p" src="img/mark.svg" alt=""></a>
+  <nav aria-label="Main"><ul>${navFor('index.html')}</ul></nav>
+</header>
+<main class="su">
+  <div class="sp"><img src="${img}" alt="${esc(alt)}"></div>
+  <div class="sx">
+    ${T(kicker, TF, 'mute')}
+    <h1 style="margin:0">${T(head, 'clamp(34px,5.4vw,92px)')}</h1>
+    ${lines.map(l => `<p class="lede">${esc(l)}</p>`).join('')}
+    <form id="join" class="join" action="${FORM}" method="post" target="sink">
+      <label><span>Email</span><input type="email" name="entry.619230688" required autocomplete="email" placeholder="you@domain.com"></label>
+      <label><span>Name <em>optional</em></span><input type="text" name="entry.2122962181" autocomplete="name"></label>
+      <button class="open" type="submit">${T(btn, 'clamp(9px,.8vw,11px)')}${ARR}</button>
+      <p class="ok" role="status" aria-live="polite" hidden>${esc(done)}</p>
+    </form>
+    <iframe name="sink" title="" hidden></iframe>
+  </div>
+</main>
+<footer class="colo"><span>&copy; 2026 PLCBO</span><span>Photo, AD, direction: Julian Gigola</span></footer>
+<script>
+const f = document.getElementById('join');
+f.addEventListener('submit', e => { e.preventDefault(); const b = f.querySelector('button'); b.disabled = true;
+  fetch(f.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f)) })
+    .then(() => { f.classList.add('sent'); f.querySelector('.ok').hidden = false; f.reset(); })
+    .catch(() => { b.disabled = false; f.submit(); }); });
+</script>
+</body>
+</html>
+`;
+LA.thelist = 'The list'; LA.dropl = `Objects 001 ${D} drop list`; LA.issl = `Issue 001 ${D} in print`;
+fs.writeFileSync(path.join(HERE, 'issue.html'), signup({ file: 'issue', title: 'Issue 001', kicker: 'issl', head: 'issue1',
+  lines: ['Totem on the cover. Printed once, sealed in chrome.', 'No reprints. The list gets first call.'],
+  img: 'ai/totem.webp', alt: 'Issue 001 cover: a white painted face, a black disc between the eyes, plcbo in silver', btn: 'getIssue', done: 'You are on the list. Watch your inbox.' }));
+fs.writeFileSync(path.join(HERE, 'objects.html'), signup({ file: 'objects', title: 'Objects 001', kicker: 'dropl', head: 'objects',
+  lines: ['Hoodie. Tee. Chrome box.', 'Small run, no restock. The drop list gets the link first.'],
+  img: 'ai/hoodie.webp', alt: 'Washed black hoodie, plcbo on the chest, P mark on the cuff, under one hard spot', btn: 'drop', done: 'You are on the drop list.' }));
+
 
 // copy every image the page references, from the mock's folder
 const used = new Set([...html.matchAll(/(?:src|content)="img\/([^"]+)"/g)].map(m => m[1]).concat(ISS.map(i => `cover-${i.cv}.webp`), ['shot-ring.jpg']));
