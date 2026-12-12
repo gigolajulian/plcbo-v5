@@ -27,7 +27,7 @@ const S={v:'fit',hero:'cover',launch:'full',fx:{},cov:window.PCOV||0,note:''};
 const q=new URLSearchParams(location.search);
 if(q.get('fx'))q.get('fx').split(',').forEach(f=>S.fx[f]=true);
 if(q.get('hero'))S.hero=q.get('hero');
-S.launch='full';
+S.launch='tease';
 const OPEN=['home','issue-001','notfound'];
 const HELD=h=>S.launch==='tease'&&!OPEN.includes(h);
 
