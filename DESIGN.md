@@ -53,5 +53,5 @@ Editor voice. "We" only for the collective's own acts. No em dashes, no exclamat
 6. Every route is a real path with its own title, description and 1200x630 share card (the cover whole on black). Favicon and apple-touch icon are the P on black. Unknown paths get 404.html.
 7. Launch switch: `MODE=tease` builds only the cover, Issue 001 and the list; every other page is held and its links are plain text. `MODE=full` is all pages.
 8. Phone LCP: each page preloads only its first photo (`LEAD` in build.mjs); every other photo is lazy.
-10. No ring on hover. The ring marks the current page and keyboard focus only.
 9. Frame numbers on every photo outside the ring. Covers (flat finals and the HTML artist covers) carry the P instead and take no number.
+10. No ring on hover. The ring marks the current page and keyboard focus only.
