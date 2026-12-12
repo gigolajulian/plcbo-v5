@@ -15,5 +15,5 @@ Pages are real paths (`/issues/`, `/issue-001/`, `/artists/`, `/julian-gigola/`,
 Signups post to Kit form 10321171 "PLCBO site signup" in the Julian Gigola Kit account (double opt-in). Confirmed subscribers land on `/?subscribed=1`.
 
 Not yet:
-- Titles and labels are rendered images, so they need no web font. Body copy falls back to Helvetica Neue / Arial until plcbo.co is added to Adobe Fonts kit `ikr5goc`.
+- Titles and labels are rendered images, so they need no web font. Body copy uses Neue Haas Grotesk Text from Adobe Fonts kit `ikr5goc` (no domain list), falling back to Helvetica Neue / Arial.
 - `issue.html`, `objects.html`, `site.css`, `main.js` and `img/` are the old ring site, kept but no longer linked.
