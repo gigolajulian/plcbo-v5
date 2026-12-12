@@ -200,3 +200,5 @@ a.open{color:var(--ink)}
 .drop .cv.sq img{aspect-ratio:1600/1540}
 @media(min-width:900px){.drop{border-top:0}}
 @media(min-width:900px){.drop .covs{grid-template-columns:1fr 1fr;align-items:start}}
+.subok{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;margin:0;padding:12px 18px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:15px;white-space:nowrap}
+.colo a{color:inherit}
