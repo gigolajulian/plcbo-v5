@@ -153,7 +153,7 @@ ${studio}
   <div class="top">${NAME('auto', 'name')}<h2 id="bh" style="margin:clamp(10px,1.6vw,22px) 0 0">${T('commissions', TT)}</h2></div>
   <div class="lock">
     <p class="ask">Send the brief and the dates. Tell me what the frames are for.</p>
-    <a class="mail" href="mailto:hello@plcbo.co">hello@plcbo.co</a>
+    <a class="mail" href="mailto:contact@plcbo.co">contact@plcbo.co</a>
     <div class="lab">${T('cities', TL)}${T('credit', TL)}</div>
   </div>
 </section>

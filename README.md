@@ -12,4 +12,4 @@ Not deployed. Before it can ship:
 - Add the live domain to Adobe Fonts web project `ikr5goc` (Julian), or every label falls back to Helvetica.
 - The splash is on by default; put it behind a flag for the live site until Julian says yes.
 - Cover picks: change `img` in `data/issues.json`, re-render covers (`../magazine/export.py`), rebuild.
-- Open: Oakley x Nike as a cover title (MAGAZINE.md question 6), hello@plcbo.co still unverified.
+- Open: Oakley x Nike as a cover title (MAGAZINE.md question 6), contact@plcbo.co is the Commission address.
