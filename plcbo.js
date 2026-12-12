@@ -180,8 +180,8 @@ function ringify(root){
  root.querySelectorAll('[data-ring]').forEach(el=>{
   const add=()=>{if(el.querySelector('.ring'))return;el.insertAdjacentHTML('beforeend',RING);if(S.fx.ringdraw)el.lastElementChild.classList.add('draw')};
   const rm=()=>{const r=el.querySelector(':scope>.ring');if(r)r.remove()};
-  el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')add()});el.addEventListener('pointerleave',rm);
-  el.addEventListener('focus',add);el.addEventListener('blur',rm);
+  // keyboard focus only: no ring on hover (Julian, 2026-12-12)
+  el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))add()});el.addEventListener('blur',rm);
  });
  if(S.fx.ringdraw)root.querySelectorAll('.fol .ring,.nr .ring').forEach(r=>r.classList.add('draw'));
 }
