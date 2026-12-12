@@ -1,51 +1,34 @@
-// Real Chromium check of v5 at 1440 and 390 (phone at 4x CPU throttle): fonts, errors, overflow, drag vs click, fps, shots.
-// Starts its own server.  node verify.mjs   Shots: D:/PLCBO-shots/v5
-import { spawn } from 'node:child_process'; import fs from 'node:fs'; import { pathToFileURL, fileURLToPath } from 'node:url'; import path from 'node:path';
+// Real Chromium at 390 and 1440 on every page: errors, failed requests, overflow, broken or cropped photos
+// (each frame must keep its own ratio), soft rendered type. Start  node serve.mjs  first. BASE=https://plcbo.co/ for live.
+// Shots stitched to D:/PLCBO-shots/v5.
+import { pathToFileURL } from 'node:url'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
 const { chromium } = await import(pathToFileURL('C:/Users/Julian/AppData/Roaming/npm/node_modules/@playwright/cli/node_modules/playwright/index.mjs').href);
-const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = 'D:/PLCBO-shots/v5', URL = 'http://localhost:4177/';
-fs.mkdirSync(OUT, { recursive: true });
-const srv = spawn(process.execPath, [path.join(HERE, 'serve.mjs')], { env: { ...process.env, PORT: '4177' } });
-await new Promise(r => srv.stdout.once('data', r));
-const b = await chromium.launch({ args: ['--enable-gpu', '--ignore-gpu-blocklist'] });
-let fail = 0; const bad = m => { fail++; console.log('  FAIL', m); };
-for (const [n, vp, dpr] of [['desk', { width: 1440, height: 900 }, 1], ['phone', { width: 390, height: 844 }, 3]]) {
-  const p = await b.newPage({ viewport: vp, deviceScaleFactor: dpr, hasTouch: n === 'phone' }); const errs = [];
-  p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('pageerror', e => errs.push(e.message)); p.on('requestfailed', r => errs.push('fail ' + r.url()));
-  if (n === 'phone') { const c = await p.context().newCDPSession(p); await c.send('Emulation.setCPUThrottlingRate', { rate: 4 }); }
-  await p.goto(URL); await p.waitForTimeout(1200); await p.screenshot({ path: `${OUT}/${n}-splash.png` });
-  await p.waitForTimeout(6000); await p.screenshot({ path: `${OUT}/${n}-rest.png` });
-  const fonts = await p.evaluate(() => ['900 20px eurostile-extended', '500 20px eurostile-extended'].map(f => document.fonts.check(f)));
-  if (fonts.includes(false)) bad(`${n} fonts not loaded ${fonts}`);
-  const fps = await p.evaluate(() => new Promise(r => { let k = 0; const t = performance.now(); const f = () => { k++; performance.now() - t < 2000 ? requestAnimationFrame(f) : r(k / 2); }; requestAnimationFrame(f); }));
-  if (fps < 45) bad(`${n} fps ${fps}`);
-  // drag spins and does not open; a plain click on a cover opens its spread
-  const ang = () => p.evaluate(() => getComputedStyle(document.querySelector('.rc i')).transform);
-  const a0 = await ang();
-  if (n === 'desk') { await p.mouse.move(900, 600); await p.mouse.down(); for (let i = 1; i <= 10; i++) await p.mouse.move(900 - i * 30, 600); await p.mouse.up(); }
-  else { const c = await p.context().newCDPSession(p); await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 300, y: 600 }] });
-    for (let i = 1; i <= 10; i++) await c.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 300 - i * 20, y: 600 }] });
-    await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
-  await p.waitForTimeout(100);
-  if (a0 === await ang()) bad(`${n} drag did not turn the ring`);
-  if (await p.evaluate(() => scrollY) !== 0) bad(`${n} drag opened an issue`);
-  if (n === 'desk') {
-    await p.waitForTimeout(1200); await p.mouse.move(720, 640); await p.waitForTimeout(1300);
-    await p.screenshot({ path: `${OUT}/desk-hover.png` });
-    if (!await p.evaluate(() => document.getElementById('stage').classList.contains('deep'))) console.log('  note: pointer at 720,640 not over a cover, no hover shot');
-  }
-  for (const f of [.3, .7]) { await p.evaluate(f => scrollTo(0, (document.getElementById('ring').offsetHeight - innerHeight) * f), f); await p.waitForTimeout(700); await p.screenshot({ path: `${OUT}/${n}-scroll${f}.png` }); }
-  await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(800);
-  const pt = await p.evaluate(() => { for (const i of document.querySelectorAll('.rc i')) { const r = i.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (y > 80 && y < innerHeight - 160 && document.elementFromPoint(x, y) === i) return [x, y]; } });
-  if (!pt) bad(`${n} no clickable cover found`); else { await p.mouse.click(...pt); await p.waitForTimeout(1600); if (await p.evaluate(() => scrollY) < 500) bad(`${n} click did not open an issue`); await p.screenshot({ path: `${OUT}/${n}-opened.png` }); }
-  await p.evaluate(() => document.getElementById('commission').scrollIntoView()); await p.waitForTimeout(900); await p.screenshot({ path: `${OUT}/${n}-back.png` });
-  const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (ov > 0) bad(`${n} overflow ${ov}px`);
-  if (errs.length) bad(`${n} errors ${errs.slice(0, 5).join(' | ')}`);
-  console.log(n, { fonts, fps, overflow: ov, errors: errs.length });
-  await p.close();
+const OUT='D:/PLCBO-shots/v5'; (await import('node:fs')).mkdirSync(OUT,{recursive:true}); const b = await chromium.launch({args:['--enable-gpu','--use-angle=d3d11']});
+const url = process.env.BASE || 'http://localhost:4176/';
+const routes=process.env.ROUTES?process.env.ROUTES.split(','):['home','issues','issue-001','artists','julian-gigola','nikx','film','shop','hoodie','masthead','not-a-page'];
+const extra=process.argv.slice(2);
+let bad=0;
+for (const [w,h] of [[390,844],[1440,900]]) {
+ for (const r of routes) {
+  const p = await b.newPage({ viewport: { width: w, height: h } }); const errs = [];
+  p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type()==='error' && !/cloudflareinsights|ERR_FAILED/.test(m.text()) && errs.push(m.text())); p.on('requestfailed', q => !q.url().includes('cloudflareinsights') && errs.push('fail ' + q.url())); // the beacon only posts from plcbo.co p.on('response', q => q.status()>=400 && !(r==='not-a-page'&&q.url().endsWith('/not-a-page/')) && errs.push(q.status()+' '+q.url()));
+  await p.addInitScript(()=>{try{localStorage.clear()}catch(e){}});
+  await p.goto(url + (r==='home'?'':r+'/') + (extra[0]?'?'+extra[0]:'')); await p.waitForTimeout(400);
+  await p.evaluate(async()=>{const vp=document.querySelector('#vp');for(let y=0;y<vp.scrollHeight;y+=400){vp.scrollTop=y;await new Promise(r=>setTimeout(r,30))}vp.scrollTop=0;document.querySelectorAll('img').forEach(i=>i.loading='eager');await Promise.race([Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,4000))])});
+  await p.waitForTimeout(300);
+  const res = await p.evaluate(()=>{const vp=document.querySelector('#vp');const out={ov:[vp.scrollWidth,vp.clientWidth],sh:vp.scrollHeight,img:[]};
+   const all=[...document.querySelectorAll('#vp img,#sheet img')];
+   for(const i of all){const cs=getComputedStyle(i);const r=i.getBoundingClientRect();if(!r.width){if(i.closest('.fr')&&i.offsetParent)out.img.push('zero '+i.src.split('/').pop());continue}
+    if(i.naturalWidth===0)out.img.push('broken '+i.src.split('/').pop());
+    if(cs.objectFit==='cover')out.img.push('cover '+i.src.split('/').pop());
+    if(i.closest('.acov')&&i.classList.contains('ph'))continue;if(i.closest('.rg'))continue; // the ring is 3D: projected boxes are not the photo's ratio
+    const nr=i.naturalWidth/i.naturalHeight,rr=r.width/r.height;if(i.naturalWidth&&Math.abs(nr-rr)/nr>0.01)out.img.push('ratio '+i.src.split('/').pop()+' '+nr.toFixed(3)+' vs '+rr.toFixed(3));
+    const dpr=1.5;if(i.src.includes('/t/')&&i.src.endsWith('.webp')&&i.naturalWidth<r.width*dpr)out.img.push('soft '+i.src.split('/').pop()+' '+i.naturalWidth+'<'+Math.round(r.width*dpr));}
+   return out});
+  const n=Math.min(6,Math.ceil(res.sh/h)); const parts=[];
+  for(let k=0;k<n;k++){await p.evaluate(y=>document.querySelector('#vp').scrollTop=y,k*h);await p.waitForTimeout(120);const f=`${OUT}/_${w}-${r}-${k}.png`;await p.screenshot({path:f});parts.push(f)}
+  execFileSync('magick',[...parts,'-append','-resize','50%',`${OUT}/${w}-${r}${extra[0]?"-"+extra[0].replace(/[^a-z]/g,""):""}.jpg`]);
+  const prob=[...errs,...res.img,...(res.ov[0]>res.ov[1]?['OVERFLOW '+res.ov]:[])];if(prob.length)bad++;
+  console.error(w,r,'h',res.sh,prob.length?prob.join(' | '):'ok'); await p.close(); }
 }
-// reduced motion: no splash, everything visible
-const r = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); await r.goto(URL); await r.waitForTimeout(1500);
-if (await r.evaluate(() => !!document.getElementById('splash') || document.querySelectorAll('.spread.shut').length)) bad('reduced motion left a splash or a shut spread');
-await r.screenshot({ path: `${OUT}/reduced.png` }); await r.close();
-await b.close(); srv.kill();
-console.log(fail ? `${fail} failed` : 'all passed'); process.exit(fail ? 1 : 0);
+await b.close(); process.exit(bad?1:0);

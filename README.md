@@ -1,15 +1,19 @@
 # PLCBO v5: the magazine site
 
-Static site, no framework. Approved mock: https://claude.ai/artifact/TETJeyKSkDHb17DDu15FyH. Rules: `../magazine/DESIGN.md` "The site (v5)".
+Static site, no framework, served from the repo root at plcbo.co (GitHub Pages, `CNAME`). Direction A, "Printed matter". Rules: `DESIGN.md`.
+
+The approved mock is the source: `../plan-flow/mock.html` (artifact https://claude.ai/artifact/W3kMFovDi5KiE1wXMp4VMp). Edit the mock, then rebuild.
 
 | Command | What |
 |---|---|
-| `node build.mjs` | writes `index.html` from `data/issues.json` + `data/layouts.json`, copies the images it uses from `../site-mock/img` |
-| `node serve.mjs` | preview on http://localhost:4176 (not 127.0.0.1: the Adobe kit is domain locked) |
-| `node verify.mjs` | real Chromium at 1440 and 390 (4x throttled): fonts, errors, overflow, drag vs click, fps, reduced motion. Shots in `D:/PLCBO-shots/v5` |
+| `node build.mjs` | writes the site from the mock, minus its tool bar: one `index.html` per route (`/issue-001/`...), `404.html`, `plcbo.css`, `plcbo.js`, share cards in `og/`, icons, and copies the photos (`m/`) and rendered type (`t/`). `MODE=tease` for the launch tease (cover, Issue 001, the list). Cloudflare Web Analytics is on (cookieless beacon token in build.mjs; `CF_BEACON=` empty turns it off) |
+| `node serve.mjs` | preview on http://localhost:4176 |
+| `node verify.mjs` | real Chromium at 390 and 1440 on every page: errors, failed requests, overflow, photo ratios, soft type. `ROUTES=home,shop` for a few, a query as the first argument (`hero=ring`, `fx=turn,cut`). `BASE=https://plcbo.co/` checks live. Shots in `D:/PLCBO-shots/v5` |
 
-Not deployed. Before it can ship:
-- Add the live domain to Adobe Fonts web project `ikr5goc` (Julian), or every label falls back to Helvetica.
-- The splash is on by default; put it behind a flag for the live site until Julian says yes.
-- Cover picks: change `img` in `data/issues.json`, re-render covers (`../magazine/export.py`), rebuild.
-- Open: Oakley x Nike as a cover title (MAGAZINE.md question 6), hello@plcbo.co still unverified.
+Pages are real paths (`/issues/`, `/issue-001/`, `/artists/`, `/julian-gigola/`, `/nikx/`, `/film/`, `/shop/`, `/hoodie/`, `/masthead/`); old `#hash` links still land. Motion is off by default: `?fx=turn,cut,ringdraw,crosshair,press`. `?hero=ring` opens home on the ring.
+
+Signups post to Kit form 10321171 "PLCBO site signup" in the Julian Gigola Kit account (double opt-in). Confirmed subscribers land on `/?subscribed=1`.
+
+Not yet:
+- Titles and labels are rendered images, so they need no web font. Body copy falls back to Helvetica Neue / Arial until plcbo.co is added to Adobe Fonts kit `ikr5goc`.
+- `issue.html`, `objects.html`, `site.css`, `main.js` and `img/` are the old ring site, kept but no longer linked.
