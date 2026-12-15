@@ -3,7 +3,7 @@ import http from 'node:http'; import fs from 'node:fs'; import path from 'node:p
 const ROOT = path.dirname(fileURLToPath(import.meta.url)), PORT = +process.env.PORT || 4176;
 const TYPE = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json' };
 http.createServer((q, r) => {
-  const u = decodeURIComponent(q.url.split(/[?#]/)[0]), f = path.join(ROOT, u === '/' ? 'index.html' : u);
+  const u = decodeURIComponent(q.url.split(/[?#]/)[0]), f = path.join(ROOT, u.endsWith('/') ? u + 'index.html' : u);
   if (!f.startsWith(ROOT)) { r.statusCode = 403; return r.end(); }
   fs.readFile(f, (e, b) => { if (e) { r.statusCode = 404; return r.end('not found'); } r.setHeader('content-type', TYPE[path.extname(f)] || 'application/octet-stream'); r.end(b); });
 }).listen(PORT, () => console.log(`http://localhost:${PORT}/`));

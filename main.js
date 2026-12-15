@@ -31,9 +31,9 @@ if (!reduce) document.querySelectorAll('article.spread').forEach(s => { if (s.ge
 const nav = document.getElementById('nav'); let lastY = 0, nr = 0;
 addEventListener('scroll', () => { nr ||= requestAnimationFrame(() => { nr = 0; nav.classList.toggle('away', scrollY > 120 && scrollY > lastY); lastY = scrollY; }); }, { passive: true });
 
-const reel = document.getElementById('reel');
-const step = d => reel.scrollBy({ left: d * (reel.firstElementChild.nextElementSibling.offsetWidth + 16), behavior: reduce ? 'auto' : 'smooth' });
-document.getElementById('fp').onclick = () => step(-1); document.getElementById('fn').onclick = () => step(1);
+const reel = document.getElementById('reel'); // the film reel moved to /work/
+if (reel) { const step = d => reel.scrollBy({ left: d * (reel.firstElementChild.nextElementSibling.offsetWidth + 16), behavior: reduce ? 'auto' : 'smooth' });
+  document.getElementById('fp').onclick = () => step(-1); document.getElementById('fn').onclick = () => step(1); }
 
 
 // ===== the ring =====

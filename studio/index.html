@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio | PLCBO</title>
+<meta name="description" content="Made in the Bay Area. Released one issue at a time. The names are in the masthead.">
+<meta property="og:title" content="Studio | PLCBO"><meta property="og:image" content="/img/shot-ring.jpg">
+<link rel="icon" href="/img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/ikr5goc.css">
+<link rel="stylesheet" href="/site.css">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"a1d6ca77671245f5b497c2cf9acca9ab"}'></script>
+</head>
+<body class="sub">
+<header class="nav">
+  <a href="/" aria-label="PLCBO, home"><img class="p" src="/img/mark.svg" alt=""></a>
+  <nav aria-label="Main"><ul><li class=""><a href="/issues/"><span class="f fl " style="--h:clamp(10px,.85vw,12px)">Issues</span></a></li><li class=""><a href="/work/"><span class="f fl " style="--h:clamp(10px,.85vw,12px)">Work</span></a></li><li class="xs"><a href="/objects/"><span class="f fl " style="--h:clamp(10px,.85vw,12px)">Objects</span></a></li><li class="xs"><a href="/studio/" aria-current="page"><span class="f fl " style="--h:clamp(10px,.85vw,12px)">Studio</span></a></li><li class=""><a href="/commission/"><span class="f fl " style="--h:clamp(10px,.85vw,12px)">Commission</span></a></li></ul></nav>
+</header>
+<main class="pgw">
+<header class="phd"><span class="f fl mute" style="--h:clamp(13.6px,.85vw,14px)">SF ⟡ NY ⟡ LA</span><h1 style="margin:0"><span class="f ft " style="--h:clamp(34px,5.4vw,92px)">Studio</span></h1><p class="lede">Made in the Bay Area. Released one issue at a time. The names are in the masthead.</p></header>
+
+<section class="obj st" id="studio" aria-labelledby="sh">
+  
+  <div class="og two">
+    <figure><img src="/ai/flyer.webp" alt="Issue 001 poster pasted on concrete, the wordmark behind the model" loading="lazy"><figcaption>Paste-up</figcaption></figure>
+    <figure><img src="/ai/card.webp" alt="Black cards and envelopes with the plcbo wordmark and orange tabs" loading="lazy"><figcaption>Cards</figcaption></figure>
+  </div>
+</section>
+
+<section class="spread c" id="masthead" aria-labelledby="mh" style="margin-top:clamp(80px,10vw,0px)">
+  <div class="pg l"><h2 id="mh" style="margin:0"><span class="f ft " style="--h:clamp(22px,2.6vw,40px)">Masthead</span></h2></div>
+  <div class="pg r mast"><dl>
+    <div><dt>Photo, AD, direction</dt><dd>Julian Gigola</dd></div>
+    <div><dt>Work</dt><dd>Photography, film and direction. Stylists, models and art directors brought in per shoot.</dd></div>
+    <div><dt>Based</dt><dd>San Francisco Bay Area. Shoots in SF, NY and LA.</dd></div>
+    <div><dt>Commissioned by</dt><dd>Google, WIRED, Aurora Solar, JUBO, <a href="https://www.instagram.com/ukiyosunknown/" target="_blank" rel="noopener">Ukiyo's Unknown</a>, SAGO, Jojo's Hot Chicken</dd></div>
+  </dl></div>
+</section>
+</main>
+<footer class="colo"><span>&copy; 2026 PLCBO ⟡ SF ⟡ NY ⟡ LA</span><a href="/issues/001/#join">The list</a><a href="https://www.instagram.com/plcbo/" target="_blank" rel="noopener">Instagram</a><span>Photo, AD, direction: Julian Gigola</span></footer>
+<script>const f = document.getElementById('join');
+if (f) { f.addEventListener('submit', e => { e.preventDefault(); const b = f.querySelector('button'); b.disabled = true;
+  fetch(f.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f)) })
+    .then(() => { f.classList.add('sent'); f.querySelector('.ok').hidden = false; f.reset(); })
+    .catch(() => { b.disabled = false; f.submit(); }); });
+if (/[?&]subscribed=1/.test(location.search)) { const o = f.querySelector('.ok'); o.textContent = 'You’re on the list.'; o.hidden = false; } }
+</script>
+</body>
+</html>

@@ -202,3 +202,39 @@ a.open{color:var(--ink)}
 @media(min-width:900px){.drop .covs{grid-template-columns:1fr 1fr;align-items:start}}
 .subok{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;margin:0;padding:12px 18px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:15px;white-space:nowrap}
 .colo a{color:inherit}
+
+/* ===== pages (site structure, 2026-12-15): /issues/, /work/, /objects/, /studio/, /commission/ ===== */
+.nav a[aria-current]::after{scale:1 1}
+.phd{padding:calc(64px + clamp(40px,7vw,104px)) var(--m) clamp(28px,4vw,56px);display:grid;gap:18px;border-bottom:1px solid var(--line)}
+.blk{padding:clamp(40px,6vw,88px) var(--m);border-bottom:1px solid var(--line);display:grid;gap:24px}
+.blk .hd{display:flex;justify-content:space-between;align-items:end;gap:16px}
+.buy{margin:0}
+.iss{list-style:none;margin:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(16px,2vw,32px)}
+.iss a,.iss .soon{display:grid;gap:14px;align-content:start}
+.iss a>img,.iss .ph0{width:100%;aspect-ratio:1200/1560;object-fit:cover;background:#0a0a0a}
+.iss .ph0{display:grid;place-items:center;border:1px solid var(--line)}.iss .ph0 img{width:18%;opacity:.5}
+.iss .ln{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+@media(hover:hover){.iss a>img{transition:scale 1s var(--ease)}.iss a:hover>img{scale:1.02}}
+.toc.w a,.toc.w .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.toc.w .row{grid-template-columns:auto minmax(0,1fr) auto}
+.toc .ty{color:var(--mute);font-size:14px;text-align:right}
+@media(max-width:600px){.toc.w a .ty{display:none}}
+.spr{display:grid;gap:clamp(20px,3vw,48px)}.spr figure{margin:0;display:grid;gap:10px}.spr img{width:100%;height:auto}
+.cr,.gal figcaption{color:var(--mute);font-size:13px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(12px,1.6vw,24px);padding:clamp(40px,6vw,88px) var(--m)}
+.gal figure{margin:0;display:grid;gap:8px}.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#0a0a0a}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px var(--m);border-top:1px solid var(--line)}
+.pn a{display:flex;gap:12px;align-items:center}
+.pgw .obj{border-top:0;margin-top:0}
+/* Issue 001 flip book: full screen, a spread at a time, one page on a phone */
+.flipw{min-height:100vh;min-height:100svh;display:grid;place-items:center;align-content:center;justify-content:center;gap:18px;padding:84px var(--m) 28px;border-bottom:1px solid var(--line);overflow:hidden}
+.book{--p:min(calc((100svh - 200px)*.75),calc((100vw - 2*var(--m))/2));width:calc(2*var(--p));height:calc(var(--p)/.75);position:relative;perspective:3000px;cursor:pointer;touch-action:pan-y;user-select:none;transition:translate .9s cubic-bezier(.4,.1,.2,1)}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+.leaf.on{transform:rotateY(-180deg)}
+.leaf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden;-webkit-user-drag:none;box-shadow:0 30px 60px -30px #000}
+.leaf .bk{transform:rotateY(180deg)}
+.leaf .fr{background:linear-gradient(90deg,#0003,#0000 6%)}
+.fctl{display:flex;align-items:center;gap:18px}
+.fctl .f{min-width:16ch;text-align:center}
+@media(max-width:699px){.flipw{clip-path:inset(0 var(--m))}.book{--p:min(calc(100vw - 2*var(--m)),calc((100svh - 200px)*.75))}}
+@media(prefers-reduced-motion:reduce){.book,.leaf{transition:none}}
